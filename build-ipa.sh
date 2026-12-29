@@ -125,6 +125,10 @@ find "$APP/Resources/Assets" -type f 2>/dev/null | sort || echo "  (none - place
 test -f "$APP/Assets.car"
 echo "Asset catalog (icon) in bundle: $APP/Assets.car"
 
+# Ad-hoc sign so signers that expect an existing signature (like the
+# Expressive Keys build) can re-sign and install the app.
+codesign --force --sign - "$APP"
+
 rm -rf Payload ThirteenthCall-unsigned.ipa
 mkdir -p Payload
 cp -R "$APP" Payload/
