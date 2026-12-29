@@ -127,7 +127,10 @@ echo "Asset catalog (icon) in bundle: $APP/Assets.car"
 
 # Ad-hoc sign so signers that expect an existing signature (like the
 # Expressive Keys build) can re-sign and install the app.
-codesign --force --sign - "$APP"
+echo "Ad-hoc signing $APP"
+codesign --force --deep --sign - --timestamp=none "$APP"
+codesign --verify --deep --strict "$APP"
+echo "Ad-hoc signature OK"
 
 rm -rf Payload ThirteenthCall-unsigned.ipa
 mkdir -p Payload
